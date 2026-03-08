@@ -24,18 +24,18 @@
   "author": "squirrel",
   "license": "MIT",
   "dependencies": {
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.3.11",
-    "@types/chrome": "^0.1.33",
-    "@types/react": "^19.2.8",
+    "@biomejs/biome": "^2.4.6",
+    "@types/chrome": "^0.1.37",
+    "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.2",
+    "@vitejs/plugin-react": "^5.1.4",
     "sharp": "^0.34.5",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
-    "wxt": "^0.20.13"
+    "wxt": "^0.20.18"
   }
 }
