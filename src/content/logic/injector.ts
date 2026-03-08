@@ -10,21 +10,16 @@ const ROOT_ID = 'github-tech-stack-root';
  */
 export function isRepoRoot(): boolean {
   const pathParts = window.location.pathname.split('/').filter((part) => part !== '');
-  const reserved = new Set([
-    'orgs',
-    'topics',
-    'collections',
-    'sponsors',
-    'explore',
-    'enterprise',
-    'settings',
-    'marketplace',
-  ]);
+  const hasRepoMeta = Boolean(
+    document.querySelector(
+      'meta[name="octolytics-dimension-repository_nwo"], meta[name="octolytics-dimension-repository_id"]',
+    ),
+  );
 
   return (
     window.location.hostname === 'github.com' &&
     pathParts.length === 2 &&
-    !reserved.has(pathParts[0])
+    hasRepoMeta
   );
 }
 
@@ -51,55 +46,26 @@ export function injectContainer(): HTMLElement | null {
   const container = document.createElement('div');
   container.id = ROOT_ID;
 
-  const sidebarContainer =
-    document.querySelector('.Layout-sidebar') ||
-    document.querySelector('.repository-content .gutter-condensed') ||
-    document.querySelector('.Layout .Layout-sidebar') ||
-    document.querySelector('[data-pjax="#repo-content-pjax-container"] .gutter-condensed') ||
-    document.querySelector('.application-main .Layout-sidebar');
+  const aboutGrid = document.querySelector('.Layout-sidebar .BorderGrid') || 
+                    document.querySelector('.repository-content .BorderGrid') ||
+                    document.querySelector('.BorderGrid');
 
-  const aboutGrid = sidebarContainer
-    ? (sidebarContainer.querySelector('.BorderGrid.about-margin') as HTMLElement | null)
-    : null;
-
-  if (sidebarContainer && aboutGrid) {
+  if (aboutGrid) {
     const gridRow = document.createElement('div');
     gridRow.classList.add('BorderGrid-row');
     const gridCell = document.createElement('div');
     gridCell.classList.add('BorderGrid-cell');
     gridCell.appendChild(container);
     gridRow.appendChild(gridCell);
+
     const firstRow = aboutGrid.querySelector('.BorderGrid-row');
     if (firstRow) {
       aboutGrid.insertBefore(gridRow, firstRow);
     } else {
       aboutGrid.appendChild(gridRow);
     }
-  } else if (sidebarContainer) {
-    const wrapper = document.createElement('div');
-    wrapper.classList.add('about-margin');
-    wrapper.style.marginTop = '16px';
-    wrapper.appendChild(container);
-    sidebarContainer.insertBefore(wrapper, sidebarContainer.firstChild);
-  } else {
-    const repoHeader =
-      document.querySelector('div.repohead h1') ||
-      document.querySelector('h1[data-pjax="#js-repo-pjax-container"]') ||
-      document.querySelector('main h1') ||
-      document.querySelector('h1[data-pjax="#repo-content-pjax-container"]') ||
-      document.querySelector('[data-pjax="#repo-content-pjax-container"] h1');
-
-    const wrapper = document.createElement('div');
-    wrapper.classList.add('about-margin');
-    wrapper.style.marginTop = '16px';
-    wrapper.appendChild(container);
-
-    if (repoHeader?.parentNode) {
-      repoHeader.parentNode.insertBefore(wrapper, repoHeader.nextSibling);
-    } else {
-      document.body.appendChild(wrapper);
-    }
+    return container;
   }
 
-  return container;
+  return null;
 }

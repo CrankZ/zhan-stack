@@ -7,3 +7,4 @@ export const JAVA_MANAGERS: PackageManagerType[] = ['maven', 'gradle'];
 export const DOTNET_MANAGERS: PackageManagerType[] = ['nuget'];
 export const SWIFT_MANAGERS: PackageManagerType[] = ['swiftpm', 'cocoapods', 'carthage'];
 export const GO_MANAGERS: PackageManagerType[] = ['gomod'];
+export const CPP_MANAGERS: PackageManagerType[] = ['cmake', 'bazel', 'xmake'];
