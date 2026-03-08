@@ -20,6 +20,8 @@
 
 ## 📦 安装
 
+GitHub: https://github.com/CrankZ/zhan-stack
+
 Chrome Web Store: https://chromewebstore.google.com/detail/kebfbpfgnkegkhmfkkbhgidkjghbleco
 
 ### 手动安装

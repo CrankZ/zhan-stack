@@ -12,6 +12,7 @@ import { dev_dependency } from './tech_stacks/dev_dependency';
 import { doc } from './tech_stacks/doc';
 import { framework } from './tech_stacks/framework';
 import { git_hooks } from './tech_stacks/git_hooks';
+import { gui } from './tech_stacks/gui';
 import { image } from './tech_stacks/image';
 import { layout } from './tech_stacks/layout';
 import { lint } from './tech_stacks/lint';
@@ -27,6 +28,7 @@ import { ui_library } from './tech_stacks/ui_library';
  * 汇总各分类配置文件，并在汇总处统一管理优先级（决定显示顺序）。
  */
 export const techStackConfig: TechCategory[] = [
+  { ...gui, priority: 110 },
   { ...framework, priority: 100 },
   { ...browser_extension, priority: 98 },
   { ...state_management, priority: 95 },
