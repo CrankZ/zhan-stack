@@ -1,6 +1,6 @@
 {
   "name": "zhan-stack",
-  "version": "0.1",
+  "version": "0.2",
   "description": "Chrome extension to analyze technology stacks of GitHub repositories",
   "main": "index.js",
   "type": "module",
